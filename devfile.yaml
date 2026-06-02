@@ -5,14 +5,14 @@ parent:
   # Option A: Direct URI URL (Shared file in git)
   uri: https://raw.githubusercontent.com/misanche/devfile-parent/refs/heads/main/devfile.yaml
 
-overrides:
-  components:
-    - name: nodejs-runtime
-      container:
-        memoryLimit: 2048Mi  # Increase Child memory
-        env:
-          - name: NODE_ENV
-            value: development
+  overrides:
+    components:
+      - name: nodejs-runtime
+        container:
+          memoryLimit: 2048Mi  # Increase Child memory
+          env:
+            - name: NODE_ENV
+              value: development
 projects:
   - name: mi-source-code
     git:
