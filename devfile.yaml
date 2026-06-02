@@ -5,23 +5,31 @@ parent:
   # Option A: Direct URI URL (Shared file in git)
   uri: https://raw.githubusercontent.com/misanche/devfile-parent/refs/heads/main/devfile.yaml
 
-  overrides:
-    components:
-      - name: nodejs-runtime
-        container:
-          memoryLimit: 2048Mi  # Increase Child memory
-          env:
-            - name: NODE_ENV
-              value: development
 projects:
   - name: mi-source-code
     git:
       remotes:
         origin: https://github.com/misanche/child-devfile.git
+        
+components:
+  # Distinct name
+  - name: java-runtime
+    container:
+      image: registry.access.redhat.com/ubi9/openjdk-17:latest
+      memoryLimit: 2048Mi
+      mountSources: true
+      endpoints:
+        - name: http-java
+          targetPort: 8080
+          exposure: public
 
 commands:
-  # Add unique command for child
-  - id: run-tests
+  # Java commands
+  - id: java-build
     exec:
-      component: nodejs-runtime
-      commandLine: npm test
+      component: java-runtime
+      commandLine: mvn clean package -DskipTests
+  - id: java-run
+    exec:
+      component: java-runtime
+      commandLine: java -jar target/*.jar
