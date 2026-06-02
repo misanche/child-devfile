@@ -15,6 +15,7 @@ components:
   # Modify the inherited component with the same exact name
   - name: nodejs-runtime
     container:
+      image: registry.access.redhat.com/ubi9/nodejs-20:latest
       memoryLimit: 2048Mi  # Increase Child memory
       env:
         - name: NODE_ENV
