@@ -11,25 +11,30 @@ projects:
       remotes:
         origin: https://github.com/misanche/child-devfile.git
         
-components:
-  # Distinct name
-  - name: java-runtime
+- name: mongo
     container:
-      image: registry.access.redhat.com/ubi9/openjdk-17:latest
-      memoryLimit: 2048Mi
-      mountSources: true
+      image: bitnami/mongodb@sha256:b3bd5b6be9a0734dfa027c866ba17c42fd4c4325c973669e5e77a354c30e84a3
+      env:
+        - name: MONGODB_USERNAME
+          value: user
+        - name: MONGODB_PASSWORD
+          value: password
+        - name: MONGODB_DATABASE
+          value: guestbook
+        - name: MONGODB_ROOT_PASSWORD
+          value: password
       endpoints:
-        - name: http-java
-          targetPort: 8080
-          exposure: public
+        - name: mongodb
+          exposure: internal
+          targetPort: 27017
+          attributes:
+            discoverable: 'true'
+      memoryLimit: 512Mi
+      mountSources: true
+      volumeMounts:
+        - name: mongo-storage
+          path: /bitnami/mongodb
 
-commands:
-  # Java commands
-  - id: java-build
-    exec:
-      component: java-runtime
-      commandLine: mvn clean package -DskipTests
-  - id: java-run
-    exec:
-      component: java-runtime
-      commandLine: java -jar target/*.jar
+- name: mongo-storage
+  volume:
+    size: 256Mi
