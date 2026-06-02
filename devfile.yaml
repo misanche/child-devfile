@@ -5,21 +5,19 @@ parent:
   # Option A: Direct URI URL (Shared file in git)
   uri: https://raw.githubusercontent.com/misanche/devfile-parent/refs/heads/main/devfile.yaml
 
+overrides:
+  components:
+    - name: nodejs-runtime
+      container:
+        memoryLimit: 2048Mi  # Increase Child memory
+        env:
+          - name: NODE_ENV
+            value: development
 projects:
   - name: mi-source-code
     git:
       remotes:
         origin: https://github.com/misanche/child-devfile.git
-
-components:
-  # Modify the inherited component with the same exact name
-  - name: nodejs-runtime
-    container:
-      image: registry.access.redhat.com/ubi9/nodejs-20:latest
-      memoryLimit: 2048Mi  # Increase Child memory
-      env:
-        - name: NODE_ENV
-          value: development
 
 commands:
   # Add unique command for child
