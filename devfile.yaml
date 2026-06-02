@@ -1,0 +1,28 @@
+schemaVersion: 2.3.0
+metadata:
+  name: my-child-app
+parent:
+  # Option A: Direct URI URL (Shared file in git)
+  uri: https://raw.githubusercontent.com/misanche/devfile-parent/refs/heads/main/devfile.yaml
+
+projects:
+  - name: mi-source-code
+    git:
+      remotes:
+        origin: https://github.com/misanche/child-devfile.git
+
+components:
+  # Modify the inherited component with the same exact name
+  - name: nodejs-runtime
+    container:
+      memoryLimit: 2048Mi  # Increase Child memory
+      env:
+        - name: NODE_ENV
+          value: development
+
+commands:
+  # Add unique command for child
+  - id: run-tests
+    exec:
+      component: nodejs-runtime
+      commandLine: npm test
